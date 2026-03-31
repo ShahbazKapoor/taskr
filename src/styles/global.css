@@ -1,0 +1,133 @@
+/* ─────────────────────────────────────────────
+   TASKR — Global Design System
+   Aesthetic: Editorial / Refined Utility
+   Typography: Instrument Serif + Geist Mono
+───────────────────────────────────────────── */
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  /* Dark theme (default) */
+  --bg: #0c0c10;
+  --surface: #13131a;
+  --surface-2: #1a1a24;
+  --border: #22222e;
+  --border-hover: #33334a;
+  --text-primary: #eeeef5;
+  --text-secondary: #7777a0;
+  --text-muted: #44445a;
+  --accent: #6c6cff;
+  --accent-hover: #8080ff;
+  --accent-dim: rgba(108, 108, 255, 0.12);
+
+  --priority-high: #ff5252;
+  --priority-high-bg: rgba(255, 82, 82, 0.1);
+  --priority-medium: #ffad42;
+  --priority-medium-bg: rgba(255, 173, 66, 0.1);
+  --priority-low: #52c87a;
+  --priority-low-bg: rgba(82, 200, 122, 0.1);
+
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.4);
+  --shadow-md: 0 4px 16px rgba(0,0,0,0.5);
+  --shadow-lg: 0 12px 40px rgba(0,0,0,0.6);
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+
+  --font-display: 'Instrument Serif', Georgia, serif;
+  --font-mono: 'Geist Mono', 'Courier New', monospace;
+
+  --transition: 0.18s ease;
+}
+
+[data-theme="light"] {
+  --bg: #f4f3ef;
+  --surface: #ffffff;
+  --surface-2: #f0efe9;
+  --border: #e0dfd8;
+  --border-hover: #c8c7c0;
+  --text-primary: #18181f;
+  --text-secondary: #6b6b80;
+  --text-muted: #aaaabc;
+  --accent: #4a4aff;
+  --accent-hover: #3333ee;
+  --accent-dim: rgba(74, 74, 255, 0.1);
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.08);
+  --shadow-md: 0 4px 16px rgba(0,0,0,0.1);
+  --shadow-lg: 0 12px 40px rgba(0,0,0,0.12);
+}
+
+html {
+  font-family: var(--font-mono);
+  background: var(--bg);
+  color: var(--text-primary);
+  transition: background var(--transition), color var(--transition);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  min-height: 100vh;
+  background: var(--bg);
+  transition: background var(--transition);
+}
+
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* ─── Scrollbar ─── */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+/* ─── Animations ─── */
+@keyframes fadeSlideIn {
+  from { opacity: 0; transform: translateY(-8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes checkPop {
+  0%   { transform: scale(1); }
+  50%  { transform: scale(1.3); }
+  100% { transform: scale(1); }
+}
+@keyframes slideRight {
+  from { transform: translateX(-100%); opacity: 0; }
+  to   { transform: translateX(0); opacity: 1; }
+}
+
+/* ─── Utility Classes ─── */
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px;
+  padding: 0; margin: -1px; overflow: hidden;
+  clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+}
+
+/* ─── Touch targets ─── */
+@media (hover: none) {
+  button, input, select {
+    min-height: 44px;
+  }
+  /* Exception: small inline chips can stay compact */
+  .meta-chip, .tab-count, .pf-dot { min-height: unset; }
+}
+
+/* ─── Tablet (481px – 768px) ─── */
+@media (min-width: 481px) and (max-width: 768px) {
+  #root { padding: 0 20px; }
+}
+
+/* ─── Mobile (≤480px) ─── */
+@media (max-width: 480px) {
+  #root { padding: 0 12px; }
+  html { font-size: 15px; }
+}
